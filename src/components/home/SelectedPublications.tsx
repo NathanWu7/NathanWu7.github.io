@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
 import FormattedBibTeXText from '@/components/publications/FormattedBibTeXText';
-import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
@@ -62,7 +62,7 @@ export default function SelectedPublications({ publications, title, enableOnePag
                             {pub.journal || pub.conference}
                         </p>
                         <div className="flex flex-wrap gap-2 mb-2">
-                            {pub.url && pub.url.includes('arxiv') && (
+                            {pub.url && pub.url.includes('arxiv') ? (
                                 <a
                                     href={pub.url}
                                     target="_blank"
@@ -72,7 +72,27 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                     <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1" />
                                     {messages.publications.arxiv}
                                 </a>
-                            )}
+                            ) : pub.doi ? (
+                                <a
+                                    href={`https://doi.org/${pub.doi}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-accent hover:text-white transition-colors"
+                                >
+                                    <DocumentTextIcon className="h-3 w-3 mr-1" />
+                                    DOI
+                                </a>
+                            ) : pub.url ? (
+                                <a
+                                    href={pub.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-accent hover:text-white transition-colors"
+                                >
+                                    <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1" />
+                                    PDF
+                                </a>
+                            ) : null}
                         </div>
                         {pub.description && (
                             <p className="text-sm text-neutral-500 dark:text-neutral-500 line-clamp-2">
