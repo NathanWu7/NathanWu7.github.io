@@ -1,4 +1,4 @@
-我目前是香港科技大学（广州）博士生，导师是 [许仁景教授](https://facultyprofiles.hkust-gz.edu.cn/faculty-personal-page?id=97)。我在 [Human Computing Lab](https://hcl.hkust-gz.edu.cn/) 从事机器人灵巧操作与具身智能研究。
+我目前是香港科技大学（广州）博士生，导师是 [许人镜教授](https://scholar.google.com/citations?user=Mu__bJEAAAAJ) 和 [李昊昂教授](https://scholar.google.com/citations?user=KnnPc0YAAAAJ)。我在 [Human Computing Lab](https://hcl.hkust-gz.edu.cn/) 从事机器人灵巧操作与具身智能研究。
 
 此前，我在哈尔滨工业大学（深圳）获得硕士学位，导师为 [熊小刚教授](https://scholar.google.com/citations?user=Dhnz264AAAAJ&hl=en)，期间专注于机器人视触觉感知与强化学习。本科毕业于四川大学电气工程学院（卓越工程师班，综合排名 2/117）。
 

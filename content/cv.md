@@ -3,7 +3,7 @@
 **HKUST(GZ)** | QS Top 50 | PhD Student
 *2025.04 - Present | Guangzhou, China*
 - Field: Robotics
-- Supervisor: Prof. Renjing Xu
+- Supervisors: Prof. Renjing Xu and Prof. Haoang Li
 
 **Harbin Institute of Technology (Shenzhen)** | 985 | M.Sc.
 *2022.09 - 2025.03 | Shenzhen, China*
