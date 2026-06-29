@@ -1,0 +1,27 @@
+type = "card"
+title = "学术服务与组织经历"
+description = "专业服务与社区参与。"
+
+[[items]]
+title = "审稿人"
+subtitle = "国际顶级会议与期刊"
+date = "2024 - 至今"
+content = "担任 ICML、NIPS、ICRA、IROS、RAL 审稿人。"
+
+[[items]]
+title = "机器人实验室项目管理 / 副队长"
+subtitle = "四川大学"
+date = "2021 - 2022"
+content = "负责四川大学机器人实验室的日常管理与项目推进，带领团队参加多项机器人竞赛。"
+
+[[items]]
+title = "机器人足球队副队长"
+subtitle = "四川大学"
+date = "2019 - 2020"
+content = "担任四川大学机器人足球队副队长，参与RoboCup等赛事。"
+
+[[items]]
+title = "国家级大学生创业项目负责人"
+subtitle = "教育部"
+date = "2020 - 2021"
+content = "作为负责人承担国家级大学生创业项目并顺利结题。"

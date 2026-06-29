@@ -1,0 +1,77 @@
+[site]
+title = "Qiwei Wu"
+description = "PhD student at HKUST(GZ), specializing in dexterous robot manipulation and embodied intelligence."
+favicon = "/favicon.svg"
+last_updated = "June 2025"
+
+[author]
+name = "Qiwei Wu"
+title = "PhD Student"
+institution = "HKUST(GZ)"
+avatar = "/bio.jpg"
+
+[social]
+email = "nathan.wuqw@gmail.com"
+location = "Guangzhou, China"
+location_url = "https://maps.google.com"
+location_details = [
+  "HKUST(GZ),",
+  "Guangzhou, China"
+]
+google_scholar = "https://scholar.google.com/citations?user=nathanwu7"
+orcid = ""
+github = "https://github.com/NathanWu7"
+linkedin = ""
+
+[features]
+enable_likes = true
+enable_one_page_mode = false
+
+[i18n]
+enabled = true
+locales = ["zh", "en"]
+default_locale = "en"
+mode = "auto"
+fixed_locale = "en"
+persist = true
+switcher = true
+
+[i18n.labels]
+zh = "中文"
+en = "English"
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "Experience"
+type = "page"
+target = "teaching"
+href = "/teaching"
+
+[[navigation]]
+title = "Awards"
+type = "page"
+target = "awards"
+href = "/awards"
+
+[[navigation]]
+title = "Services"
+type = "page"
+target = "services"
+href = "/services"
+
+[[navigation]]
+title = "CV"
+type = "page"
+target = "cv"
+href = "/cv"

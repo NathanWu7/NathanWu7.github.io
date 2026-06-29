@@ -1,0 +1,45 @@
+type = "card"
+title = "获奖情况"
+description = "我获得的荣誉与奖项。"
+
+[[items]]
+title = "ICRA WBCD（双臂操作）维也纳赛区 冠军"
+subtitle = "IEEE ICRA"
+date = "2026.06"
+content = "国际机器人与自动化会议双臂操作挑战赛冠军。"
+
+[[items]]
+title = "哈尔滨工业大学（深圳）优秀毕业论文"
+subtitle = "哈尔滨工业大学"
+date = "2025.01"
+content = "硕士论文前5%。"
+
+[[items]]
+title = "四川大学优秀毕业论文"
+subtitle = "四川大学"
+date = "2022.07"
+content = "本科论文前5%。"
+
+[[items]]
+title = "RoboMaster 机甲大师赛 国家级二等奖"
+subtitle = "大疆创新"
+date = "2021.08"
+content = "全国大学生机器人大赛RoboMaster机甲大师赛。"
+
+[[items]]
+title = "全国大学生智能汽车竞赛 国家级二等奖"
+subtitle = "教育部"
+date = "2021.07"
+content = "第十六届全国大学生智能汽车竞赛（NXP杯）。"
+
+[[items]]
+title = "RoboCup 中国公开赛 国家级三等奖"
+subtitle = "RoboCup 中国委员会"
+date = "2020.10"
+content = "2020 RoboCup 机器人世界杯中国公开赛。"
+
+[[items]]
+title = "中国机器人及人工智能大赛 国家级一等奖（两项）"
+subtitle = "中国人工智能学会"
+date = "2019.10"
+content = "第二十一届中国机器人及人工智能大赛，获得两项国家级一等奖。"

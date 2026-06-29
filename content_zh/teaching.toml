@@ -1,0 +1,17 @@
+type = "card"
+title = "工作经历"
+description = "实习与工作经历。"
+
+[[items]]
+title = "VLA 方向研究实习生"
+subtitle = "英伟达 (NVIDIA) 中国机器人团队"
+date = "2025.08 - 2026.08"
+content = "围绕 NVIDIA 相关产品，探索触觉和 VLA 在机器人操作中的应用。基于 NVIDIA IsaacLab 搭建触觉操作仿真环境，构建基准任务与数据集，并设计验证多种 VTLA 模型。相关成果被计算机顶级会议 ICML 接收。"
+tags = ["VLA", "触觉", "IsaacLab", "机器人操作"]
+
+[[items]]
+title = "强化学习仿真工程师"
+subtitle = "索尼 (Sony) 中国研究院"
+date = "2024.05 - 2024.08"
+content = "围绕机器人操作中的强化学习，搭建可用于算法开发与验证的仿真研究环境。在 NVIDIA IsaacLab 中构建机械臂数字孪生系统，并实现强化学习训练与测试流程。开源项目 IsaacLab.manipulation 获上万浏览量。"
+tags = ["强化学习", "IsaacLab", "数字孪生", "Sim2Real"]

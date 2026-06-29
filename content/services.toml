@@ -1,0 +1,27 @@
+type = "card"
+title = "Academic Services"
+description = "Professional services and community involvement."
+
+[[items]]
+title = "Reviewer"
+subtitle = "Top Conferences & Journals"
+date = "2024 - Present"
+content = "Served as reviewer for ICML, NeurIPS, ICRA, IROS, and IEEE RA-L."
+
+[[items]]
+title = "Robot Lab Project Manager / Vice Captain"
+subtitle = "Sichuan University"
+date = "2021 - 2022"
+content = "Managed daily operations and project coordination of the university's robotics lab. Led teams in multiple robotics competitions."
+
+[[items]]
+title = "Robot Soccer Team Vice Captain"
+subtitle = "Sichuan University"
+date = "2019 - 2020"
+content = "Vice captain of the university's robot soccer team, participating in RoboCup and other competitions."
+
+[[items]]
+title = "National-Level Entrepreneurship Project Lead"
+subtitle = "Ministry of Education"
+date = "2020 - 2021"
+content = "Led a national-level undergraduate entrepreneurship project to successful completion."

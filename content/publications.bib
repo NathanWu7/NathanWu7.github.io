@@ -1,0 +1,139 @@
+@inproceedings{wu2026tabero,
+  selected={true},
+  title = {Tabero: Learning Gentle Manipulation with Closed-Loop Force Feedback from Vision, Touch, and Language},
+  author = {Qiwei Wu and Rui Zhang and Xin Xiang and Junjie Lai and Renjing Xu},
+  year = {2026},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  publisher = {PMLR},
+  note = {First author},
+  abstract = {Gentle manipulation requires precise closed-loop force control guided by multimodal sensory feedback. We present Tabero, a framework that learns gentle manipulation policies by integrating vision, tactile sensing, and natural language instructions with closed-loop force feedback. The proposed approach leverages Vision-Language-Action (VLA) models to ground language instructions in multimodal sensory observations, enabling robots to perform contact-rich tasks with appropriate force regulation. Extensive experiments demonstrate that Tabero significantly outperforms baseline methods across a range of gentle manipulation tasks requiring delicate force control.},
+  keywords={Robot Manipulation, Tactile Sensing, VLA, Force Control, Embodied AI}
+}
+
+@inproceedings{xu2026iterative,
+  selected={true},
+  title = {Iterative Closed-Loop Motion Synthesis for Scaling the Capabilities of Humanoid Control},
+  author = {Weisheng Xu* and Qiwei Wu* and Jing Tan* and Renjing Xu},
+  year = {2026},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  publisher = {IEEE},
+  note = {Co-first author (*equal contribution)},
+  abstract = {Scaling humanoid robot control to diverse and dynamic tasks remains a fundamental challenge. This paper introduces an iterative closed-loop motion synthesis framework that progressively refines humanoid motion policies through repeated simulation-to-reality cycles. Our method leverages large-scale motion capture data and reinforcement learning to synthesize robust control policies that generalize across a wide range of locomotion and manipulation tasks. We demonstrate state-of-the-art performance on multiple humanoid platforms.},
+  keywords={Humanoid Control, Motion Synthesis, Sim-to-Real, Reinforcement Learning}
+}
+
+@inproceedings{zhou2025gentle,
+  selected={true},
+  title = {Gentle Manipulation Policy Learning via Demonstrations from VLM-Planned Atomic Skills},
+  author = {Jiayu Zhou* and Qiwei Wu* and Jian Li and Xiaogang Xiong and Renjing Xu},
+  year = {2025},
+  month = dec,
+  booktitle = {Proceedings of the 40th AAAI Conference on Artificial Intelligence (AAAI)},
+  publisher = {AAAI Press},
+  note = {Oral presentation (Top 5\%). Co-first author (*equal contribution)},
+  abstract = {Learning gentle manipulation policies for long-horizon tasks is challenging due to the complexity of contact-rich interactions. We propose a framework that leverages Vision-Language Models (VLMs) to decompose complex manipulation tasks into atomic skills, then uses these planned skill sequences as demonstrations for policy learning. The VLM planner enables zero-shot task decomposition, while the learned policies execute each atomic skill with appropriate force control. Our method achieves strong performance on diverse long-horizon gentle manipulation benchmarks.},
+  keywords={Gentle Manipulation, VLM, Task Planning, Imitation Learning, Atomic Skills}
+}
+
+@article{zhou2025gentlelong,
+  selected={false},
+  title = {Gentle Manipulation of Long-Horizon Tasks without Human Demonstration Data},
+  author = {Jiayu Zhou* and Qiwei Wu* and Haitao Jiang and Xiaogang Xiong and Renjing Xu},
+  year = {2025},
+  month = nov,
+  journal = {IEEE Robotics and Automation Letters (RA-L)},
+  publisher = {IEEE},
+  note = {Co-first author (*equal contribution). JCR Q1 Top},
+  abstract = {Collecting human demonstrations for long-horizon robotic manipulation tasks is time-consuming and expensive. In this work, we propose a method for learning gentle manipulation policies for long-horizon tasks without requiring human demonstration data. Our approach combines automated task and motion planning with self-supervised policy learning, enabling robots to acquire complex manipulation skills through autonomous exploration. Results show that our method achieves competitive performance compared to demonstration-based approaches across multiple long-horizon tasks.},
+  keywords={Long-Horizon Manipulation, Self-Supervised Learning, Task Planning, Force Control}
+}
+
+@inproceedings{wu2024rapid,
+  selected={true},
+  title = {Rapid Tactile Transfer Framework for Contact-Rich Manipulation Tasks},
+  author = {Qiwei Wu and Xuanbing Peng and Jiayu Zhou and Xiaogang Xiong},
+  year = {2024},
+  month = jun,
+  booktitle = {Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  publisher = {IEEE},
+  doi = {10.1109/IROS.2024.10801764},
+  url = {https://ieeexplore.ieee.org/document/10801764},
+  note = {First author},
+  abstract = {Transferring tactile-based manipulation policies from simulation to reality is challenging due to the gap between simulated and real tactile sensor responses. We propose a rapid tactile transfer framework that adapts tactile-conditioned policies to real-world sensors with minimal fine-tuning. By learning a lightweight tactile representation alignment module, our method bridges the sim-to-real gap efficiently, enabling contact-rich manipulation skills to transfer across different tactile sensor modalities. Experiments on multiple contact-rich tasks demonstrate the effectiveness and efficiency of the proposed framework.},
+  keywords={Tactile Sensing, Sim-to-Real Transfer, Contact-Rich Manipulation, Tactile Representation}
+}
+
+@article{wu2024tactile,
+  selected={true},
+  title = {Tactile Affordance in Robot Synesthesia for Dextrous Manipulation},
+  author = {Qiwei Wu and Haidong Wang and Jiayu Zhou and Xiaogang Xiong},
+  year = {2024},
+  month = jul,
+  journal = {IEEE Robotics and Automation Letters (RA-L)},
+  publisher = {IEEE},
+  doi = {10.1109/LRA.2024.10766612},
+  url = {https://ieeexplore.ieee.org/document/10766612},
+  note = {First author. JCR Q1 Top},
+  abstract = {Humans integrate multiple sensory modalities — vision, touch, proprioception — to perform dexterous manipulation. Inspired by synesthesia, we propose a framework that learns tactile affordance representations tightly coupled with visual and proprioceptive features for dexterous robotic manipulation. Our method models the cross-modal relationships between touch, vision, and action, enabling robots to anticipate tactile feedback from visual observations and use predicted affordances to guide manipulation. Extensive experiments on dexterous in-hand manipulation tasks demonstrate the benefits of tactile affordance learning.},
+  keywords={Tactile Affordance, Dexterous Manipulation, Multimodal Learning, Robot Synesthesia}
+}
+
+@article{gao2026obstacle,
+  selected={false},
+  title = {Obstacle-Aware Loco-Manipulation via Semantic-Decoupled Elevation Maps and Mixture of Experts},
+  author = {Wenjun Gao* and Qiwei Wu* and Zhaohong Yan and Xiaogang Xiong and Renjing Xu},
+  year = {2026},
+  note = {Under review. Co-first author (*equal contribution)},
+  abstract = {Loco-manipulation — the simultaneous coordination of locomotion and manipulation — requires robots to navigate complex environments while performing tasks. We propose a framework that uses semantic-decoupled elevation maps to represent obstacle and terrain information separately, combined with a mixture-of-experts architecture that dynamically selects appropriate locomotion and manipulation primitives. Our method enables quadruped robots with mounted arms to perform obstacle-aware manipulation tasks in cluttered environments.},
+  keywords={Loco-Manipulation, Semantic Mapping, Mixture of Experts, Quadruped Robots}
+}
+
+@article{yan2026safe,
+  selected={false},
+  title = {Safe Whole-Body Compliant Interaction with Dynamic Variable Damping in Quadruped Robots},
+  author = {Zhaohong Yan* and Qiwei Wu* and Wenjun Guo and Xiaogang Xiong and Renjing Xu},
+  year = {2026},
+  note = {Under review. Co-first author (*equal contribution)},
+  abstract = {Ensuring safe physical interaction between quadruped robots and their environment is critical for real-world deployment. We propose a whole-body compliant control framework with dynamically variable damping that adapts to different contact scenarios. The method modulates joint and base compliance based on real-time contact state estimation, enabling safe and adaptive interaction across a variety of tasks including door opening, object pushing, and human-robot collaboration.},
+  keywords={Compliant Control, Whole-Body Control, Quadruped Robots, Safe Interaction}
+}
+
+@article{zhang2026gpu,
+  selected={false},
+  title = {GPU-Parallel Multi-Task Reinforcement Learning with Demonstration-Guided Policy Optimization},
+  author = {Rui Zhang* and Qiwei Wu* and Zhengyu Zhang and Junjie Lai and Renjing Xu},
+  year = {2026},
+  note = {Under review. Co-first author (*equal contribution)},
+  abstract = {Training reinforcement learning policies for multiple robot manipulation tasks simultaneously poses computational challenges. We present a GPU-parallel multi-task RL framework that leverages demonstration data to guide policy optimization across diverse tasks. By running thousands of parallel environments on a single GPU and using demonstration-guided exploration, our method achieves efficient multi-task policy learning with strong generalization performance.},
+  keywords={Multi-Task RL, GPU Parallelization, Demonstration-Guided Learning, Policy Optimization}
+}
+
+@article{zhang2026resistive,
+  selected={false},
+  title = {Resistive Memory-Based Constraint Optimization Solver for Robot Manipulation},
+  author = {Yue Zhang and Qifan Zhu and Qiwei Wu and Renjing Xu and Xiaojuan Qi and Zhongrui Wang},
+  year = {2026},
+  note = {Submitted to Nature Computational Science. Under review},
+  abstract = {Solving constrained optimization problems is fundamental to robot manipulation planning. We propose a novel hardware-accelerated constraint optimization solver based on resistive memory (memristor) crossbar arrays. The solver exploits the physical properties of memristive devices to efficiently solve quadratic programming problems that arise in model predictive control and whole-body motion planning for robot manipulation.},
+  keywords={Resistive Memory, Constraint Optimization, Robot Manipulation, Hardware Acceleration}
+}
+
+@article{mo2026ohprl,
+  selected={false},
+  title = {OHP-RL: Online Human Preference as Guidance in Reinforcement Learning for Robot Manipulation},
+  author = {Yunyang Mo and Jian Li and Qiwei Wu and Renjing Xu},
+  year = {2026},
+  note = {Under review},
+  abstract = {Reinforcement learning for robot manipulation often relies on hand-crafted reward functions that are difficult to design for complex tasks. We introduce OHP-RL, a framework that incorporates online human preference feedback as guidance during RL training. Rather than requiring a pre-specified reward, the agent periodically queries a human for pairwise preferences between trajectory samples, which are used to learn a reward model that guides policy optimization. Experiments demonstrate that OHP-RL achieves better sample efficiency and task success rates compared to standard RL approaches.},
+  keywords={RLHF, Human Preference, Robot Manipulation, Reward Learning}
+}
+
+@article{anonymous2026morphology,
+  selected={false},
+  title = {Morphology-Consistent Humanoid Interaction through Robot-Centric Video Synthesis},
+  author = {},
+  year = {2026},
+  note = {Under review},
+  abstract = {},
+  keywords={Humanoid Robots, Video Synthesis, Human-Robot Interaction}
+}

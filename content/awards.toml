@@ -1,0 +1,45 @@
+type = "card"
+title = "Awards"
+description = "Honors and awards I have received."
+
+[[items]]
+title = "ICRA WBCD (Bimanual Manipulation) Vienna — Champion"
+subtitle = "IEEE ICRA"
+date = "2026.06"
+content = "Winner of the ICRA 2026 Whole-Body Control and Bimanual Manipulation Challenge in Vienna."
+
+[[items]]
+title = "HIT(SZ) Outstanding Master's Thesis (Top 5%)"
+subtitle = "Harbin Institute of Technology"
+date = "2025.01"
+content = "Awarded for outstanding master's thesis."
+
+[[items]]
+title = "Sichuan University Outstanding Bachelor's Thesis (Top 5%)"
+subtitle = "Sichuan University"
+date = "2022.07"
+content = "Awarded for outstanding bachelor's thesis."
+
+[[items]]
+title = "RoboMaster — National Second Prize"
+subtitle = "DJI"
+date = "2021.08"
+content = "National University Student Robotics Competition (RoboMaster)."
+
+[[items]]
+title = "NXP Cup National University Student Intelligent Car Competition — National Second Prize"
+subtitle = "Ministry of Education"
+date = "2021.07"
+content = "16th National University Student Intelligent Car Competition."
+
+[[items]]
+title = "RoboCup China Open — National Third Prize"
+subtitle = "RoboCup China Committee"
+date = "2020.10"
+content = "2020 RoboCup China Open."
+
+[[items]]
+title = "China Robot & AI Competition — National First Prize (×2)"
+subtitle = "Chinese Association for Artificial Intelligence"
+date = "2019.10"
+content = "Two national first prizes at the 21st China Robot and AI Competition."

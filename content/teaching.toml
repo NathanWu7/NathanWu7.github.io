@@ -1,0 +1,17 @@
+type = "card"
+title = "Work Experience"
+description = "Industry research experience and internships."
+
+[[items]]
+title = "VLA Research Intern"
+subtitle = "NVIDIA China Robotics Team"
+date = "2025.08 - 2026.08"
+content = "Explored tactile sensing and Vision-Language-Action (VLA) models for robot manipulation using NVIDIA products. Built tactile manipulation simulation environments with IsaacLab, established benchmark tasks and datasets, and designed/validated multiple VTLA models. Work accepted at ICML."
+tags = ["VLA", "Tactile Sensing", "IsaacLab", "Robot Manipulation"]
+
+[[items]]
+title = "Reinforcement Learning Simulation Engineer"
+subtitle = "Sony R&D Center China"
+date = "2024.05 - 2024.08"
+content = "Built simulation environments for robotic manipulation RL research. Digitally twinned robotic arms in NVIDIA IsaacLab with full RL training and evaluation pipelines. Open-sourced the IsaacLab.manipulation framework (10K+ views)."
+tags = ["Reinforcement Learning", "IsaacLab", "Digital Twin", "Sim2Real"]
