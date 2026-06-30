@@ -72,6 +72,16 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                     <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1" />
                                     {messages.publications.arxiv}
                                 </a>
+                            ) : pub.url ? (
+                                <a
+                                    href={pub.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-accent hover:text-white transition-colors"
+                                >
+                                    <DocumentTextIcon className="h-3 w-3 mr-1" />
+                                    PDF
+                                </a>
                             ) : pub.doi ? (
                                 <a
                                     href={`https://doi.org/${pub.doi}`}
@@ -81,16 +91,6 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                 >
                                     <DocumentTextIcon className="h-3 w-3 mr-1" />
                                     DOI
-                                </a>
-                            ) : pub.url ? (
-                                <a
-                                    href={pub.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-accent hover:text-white transition-colors"
-                                >
-                                    <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1" />
-                                    PDF
                                 </a>
                             ) : null}
                         </div>
