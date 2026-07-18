@@ -93,6 +93,17 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                     DOI
                                 </a>
                             ) : null}
+                            {pub.website && (
+                                <a
+                                    href={pub.website}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-accent hover:text-white transition-colors"
+                                >
+                                    <ArrowTopRightOnSquareIcon className="h-3 w-3 mr-1" />
+                                    {messages.publications.website}
+                                </a>
+                            )}
                         </div>
                         {pub.description && (
                             <p className="text-sm text-neutral-500 dark:text-neutral-500 line-clamp-2">
