@@ -40,7 +40,7 @@
 - **HIT(SZ) Outstanding Master's Thesis (Top 5%)** (*2025.01*)
 - **SCU Outstanding Bachelor's Thesis (Top 5%)** (*2022.07*)
 - **RoboMaster — National Second Prize** (*2021.08*)
-- **NXP Cup — National Second Prize** (*2021.07*)
+- **National University Student Intelligent Car Competition — National Second Prize (16th) & Third Prize (15th)** (*2020–2021*)
 - **RoboCup China Open — National Third Prize** (*2020.10*)
 - **China Robot & AI Competition — National First Prize (×2)** (*2019.10*)
 
