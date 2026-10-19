@@ -1,4 +1,16 @@
 [[news]]
+date = "2026-10"
+content = "论文 OHP-RL 被 IEEE RA-L 接收"
+
+[[news]]
+date = "2026-10"
+content = "论文 HumanoidArena 被 NeurIPS 2026 接收"
+
+[[news]]
+date = "2026-08"
+content = "结束在英伟达（NVIDIA）中国机器人团队的 VLA 研究实习"
+
+[[news]]
 date = "2026-06"
 content = "ICRA WBCD 双臂操作挑战赛维也纳赛区冠军 🏆"
 
@@ -9,6 +21,10 @@ content = "论文 Tabero 被 ICML 2026 接收（第一作者）"
 [[news]]
 date = "2026-04"
 content = "论文被 CVPR 2026 接收（共同第一作者）"
+
+[[news]]
+date = "2026-03"
+content = "论文 Gentle Manipulation of Long-Horizon Tasks 发表于 IEEE RA-L（共同第一作者）"
 
 [[news]]
 date = "2025-12"

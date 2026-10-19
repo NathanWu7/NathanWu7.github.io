@@ -2,7 +2,7 @@
 title = "Qiwei Wu"
 description = "PhD student at HKUST(GZ), specializing in dexterous robot manipulation and embodied intelligence."
 favicon = "/favicon.svg"
-last_updated = "June 2025"
+last_updated = "October 2026"
 
 [author]
 name = "Qiwei Wu"
@@ -18,7 +18,7 @@ location_details = [
   "HKUST(GZ),",
   "Guangzhou, China"
 ]
-google_scholar = "https://scholar.google.com/citations?user=nathanwu7"
+google_scholar = "https://scholar.google.com/citations?user=MkKDl0gAAAAJ&hl=en"
 orcid = ""
 github = "https://github.com/NathanWu7"
 linkedin = ""

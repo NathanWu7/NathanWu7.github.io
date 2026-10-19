@@ -1,4 +1,16 @@
 [[news]]
+date = "2026-10"
+content = "OHP-RL accepted at IEEE RA-L"
+
+[[news]]
+date = "2026-10"
+content = "HumanoidArena accepted at NeurIPS 2026"
+
+[[news]]
+date = "2026-08"
+content = "Completed my VLA research internship at NVIDIA China Robotics Team"
+
+[[news]]
 date = "2026-06"
 content = "Won ICRA WBCD Bimanual Manipulation Challenge in Vienna 🏆"
 
@@ -9,6 +21,10 @@ content = "Tabero accepted at ICML 2026 (first author)"
 [[news]]
 date = "2026-04"
 content = "Paper on humanoid control accepted at CVPR 2026 (co-first author)"
+
+[[news]]
+date = "2026-03"
+content = "Gentle Manipulation of Long-Horizon Tasks published in IEEE RA-L (co-first author)"
 
 [[news]]
 date = "2025-12"
