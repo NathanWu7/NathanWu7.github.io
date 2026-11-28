@@ -94,7 +94,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
             type: 'publication',
             id: item.target,
             config: pubConfig,
-            publications: parseBibTeX(bibtex, locale),
+            publications: parseBibTeX(bibtex, locale, 'authorship'),
           } as PageData;
         }
 

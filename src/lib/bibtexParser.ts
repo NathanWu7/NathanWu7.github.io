@@ -6,6 +6,12 @@ import { parseBibTeXInline } from './bibtexInline';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const bibtexParse = require('bibtex-parse-js');
 
+interface BibTeXEntry {
+  entryType: string;
+  citationKey: string;
+  entryTags: Record<string, string>;
+}
+
 // Map BibTeX entry types to our publication types
 const typeMapping: Record<string, PublicationType> = {
   article: 'journal',
@@ -36,11 +42,26 @@ const monthMapping: Record<string, number> = {
   dec: 12, december: 12,
 };
 
-export function parseBibTeX(bibtexContent: string, locale?: string): Publication[] {
-  const highlightNames = getHighlightNames(locale);
-  const entries = bibtexParse.toJSON(bibtexContent);
+function getAuthorshipRank(authors: Publication['authors'], note?: string): number {
+  if (authors[0]?.isHighlighted) return 0;
 
-  return entries.map((entry: { entryType: string; citationKey: string; entryTags: Record<string, string> }, index: number) => {
+  // In these entries, the note identifies when an author asterisk marks equal contribution.
+  const marksEqualContribution = /\*\s*equal\s+contribution\b/i.test(note ?? '');
+  const isCoFirst = marksEqualContribution &&
+    authors.some(author => author.isHighlighted && author.isCorresponding);
+
+  return isCoFirst ? 1 : 2;
+}
+
+export function parseBibTeX(
+  bibtexContent: string,
+  locale?: string,
+  sortBy: 'date' | 'authorship' = 'date',
+): Publication[] {
+  const highlightNames = getHighlightNames(locale);
+  const entries: BibTeXEntry[] = bibtexParse.toJSON(bibtexContent);
+
+  return entries.map((entry, index) => {
     const tags = entry.entryTags;
 
     // Parse authors
@@ -104,8 +125,13 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       }
     });
 
-    return publication;
-  }).sort((a: Publication, b: Publication) => {
+    return {
+      publication,
+      authorshipRank: sortBy === 'authorship' ? getAuthorshipRank(authors, tags.note) : 0,
+    };
+  }).sort(({ publication: a, authorshipRank: rankA }, { publication: b, authorshipRank: rankB }) => {
+    if (rankA !== rankB) return rankA - rankB;
+
     // Sort by year (descending), then by month if available
     if (b.year !== a.year) return b.year - a.year;
 
@@ -119,7 +145,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
 
     // Sort by month descending (December to January)
     return monthB - monthA;
-  });
+  }).map(({ publication }) => publication);
 }
 
 function getHighlightNames(locale?: string): string[] {
@@ -262,7 +288,7 @@ function detectResearchArea(title: string, keywords: string[]): ResearchArea {
   return 'machine-learning';
 }
 
-function reconstructBibTeX(entry: { entryType: string; citationKey: string; entryTags: Record<string, string> }, excludeFields: string[] = []): string {
+function reconstructBibTeX(entry: BibTeXEntry, excludeFields: string[] = []): string {
   const { entryType, citationKey, entryTags } = entry;
 
   let bibtex = `@${entryType}{${citationKey},\n`;
