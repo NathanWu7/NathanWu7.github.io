@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Disclosure } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '@/lib/utils';
@@ -35,15 +34,7 @@ export default function Navigation({
   const locale = useLocaleStore((state) => state.locale);
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState('');
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const messages = useMessages();
-  const navContainerRef = useRef<HTMLDivElement>(null);
-  const [indicatorStyle, setIndicatorStyle] = useState<{
-    left: number;
-    width: number;
-    top: number;
-    height: number;
-  } | null>(null);
   const resolvedLocale = i18n.enabled ? locale : i18n.defaultLocale;
 
   const effectiveItems = useMemo(() => {
@@ -55,12 +46,18 @@ export default function Navigation({
   }, [i18n.defaultLocale, resolvedLocale, siteTitle, siteTitleByLocale]);
 
   useEffect(() => {
+    let wasScrolled = window.scrollY > 20;
+    setScrolled(wasScrolled);
+
     const handleScroll = () => {
       const isScrolled = window.scrollY > 20;
+      if (isScrolled === wasScrolled) return;
+
+      wasScrolled = isScrolled;
       setScrolled(isScrolled);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -123,99 +120,32 @@ export default function Navigation({
   const getDesktopItemHref = (item: SiteConfig['navigation'][number]) =>
     enableOnePageMode ? `/#${item.target}` : item.href;
 
-  const activeItem = effectiveItems.find((item) => isDesktopItemActive(item)) ?? null;
-  const activeHref = activeItem ? getDesktopItemHref(activeItem) : null;
-  const indicatorHref = hoveredHref ?? activeHref;
-
-  const measureIndicator = useCallback(() => {
-    const container = navContainerRef.current;
-    if (!container || !indicatorHref) {
-      setIndicatorStyle(null);
-      return;
-    }
-    const el = container.querySelector<HTMLElement>(
-      `[data-nav-href="${CSS.escape(indicatorHref)}"]`
-    );
-    if (!el) {
-      setIndicatorStyle(null);
-      return;
-    }
-    setIndicatorStyle({
-      left: el.offsetLeft,
-      width: el.offsetWidth,
-      top: el.offsetTop,
-      height: el.offsetHeight,
-    });
-  }, [indicatorHref]);
-
-  useEffect(() => {
-    measureIndicator();
-  }, [measureIndicator]);
-
-  useEffect(() => {
-    window.addEventListener('resize', measureIndicator);
-    return () => window.removeEventListener('resize', measureIndicator);
-  }, [measureIndicator]);
-
   return (
     <Disclosure as="nav" className="fixed top-0 left-0 right-0 z-50">
       {({ open }) => (
         <>
-          <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
+          <div
             className={cn(
-              'transition-all duration-300 ease-out',
-              scrolled
-                ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
-                : 'bg-transparent'
+              'border-b transition-colors duration-150',
+              scrolled || open
+                ? 'bg-background border-neutral-200/50'
+                : 'bg-transparent border-transparent'
             )}
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex justify-between items-center h-16 lg:h-20">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="flex-shrink-0"
-                >
+                <div className="flex-shrink-0">
                   <Link
                     href="/"
                     className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
                   </Link>
-                </motion.div>
+                </div>
 
                 <div className="hidden lg:block">
                   <div className="ml-10 flex items-center space-x-3">
-                    <div
-                      ref={navContainerRef}
-                      className="relative flex items-baseline space-x-1"
-                      onMouseLeave={() => setHoveredHref(null)}
-                    >
-                      {indicatorStyle && (
-                        <motion.div
-                          className={cn(
-                            'absolute rounded-lg pointer-events-none',
-                            hoveredHref && hoveredHref !== activeHref
-                              ? 'bg-accent/[0.07]'
-                              : 'bg-accent/10'
-                          )}
-                          initial={false}
-                          animate={{
-                            left: indicatorStyle.left,
-                            width: indicatorStyle.width,
-                            top: indicatorStyle.top,
-                            height: indicatorStyle.height,
-                          }}
-                          transition={{
-                            type: 'spring',
-                            stiffness: 400,
-                            damping: 28,
-                          }}
-                        />
-                      )}
+                    <div className="flex items-baseline space-x-1">
                       {effectiveItems.map((item) => {
                         const isActive = isDesktopItemActive(item);
                         const href = getDesktopItemHref(item);
@@ -224,17 +154,11 @@ export default function Navigation({
                           <Link
                             key={item.target}
                             href={href}
-                            data-nav-href={href}
-                            prefetch={true}
+                            prefetch={false}
                             onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
-                            onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
-                              'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
-                              isActive
-                                ? 'text-primary'
-                                : hoveredHref === href
-                                  ? 'text-primary'
-                                  : 'text-neutral-600'
+                              'px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150 hover:bg-accent/10 hover:text-primary',
+                              isActive ? 'text-primary bg-accent/10' : 'text-neutral-600'
                             )}
                           >
                             {item.title}
@@ -252,73 +176,50 @@ export default function Navigation({
                   <ThemeToggle />
                   <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200">
                     <span className="sr-only">{messages.navigation.openMainMenu}</span>
-                    <motion.div
-                      animate={{ rotate: open ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {open ? (
-                        <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
-                      ) : (
-                        <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
-                      )}
-                    </motion.div>
+                    {open ? (
+                      <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
+                    ) : (
+                      <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
+                    )}
                   </Disclosure.Button>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <AnimatePresence>
-            {open && (
-              <Disclosure.Panel static>
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
-                >
-                  <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                    {effectiveItems.map((item, index) => {
-                      const isActive = enableOnePageMode
-                        ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
-                        : (item.href === '/'
-                          ? pathname === '/'
-                          : pathname.startsWith(item.href));
+          <Disclosure.Panel className="panel-enter lg:hidden bg-background border-b border-neutral-200/50 shadow-md">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+              {effectiveItems.map(item => {
+                const isActive = enableOnePageMode
+                  ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
+                  : (item.href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(item.href));
 
-                      const href = enableOnePageMode
-                        ? (item.href === '/' ? '/' : `/#${item.target}`)
-                        : item.href;
+                const href = enableOnePageMode
+                  ? (item.href === '/' ? '/' : `/#${item.target}`)
+                  : item.href;
 
-                      return (
-                        <motion.div
-                          key={item.target}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.1 }}
-                        >
-                          <Disclosure.Button
-                            as={Link}
-                            href={href}
-                            prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
-                            className={cn(
-                              'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
-                              isActive
-                                ? 'text-primary bg-accent/10 border-l-4 border-accent'
-                                : 'text-neutral-600 hover:text-primary hover:bg-neutral-50'
-                            )}
-                          >
-                            {item.title}
-                          </Disclosure.Button>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              </Disclosure.Panel>
-            )}
-          </AnimatePresence>
+                return (
+                  <Disclosure.Button
+                    key={item.target}
+                    as={Link}
+                    href={href}
+                    prefetch={false}
+                    onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                    className={cn(
+                      'block px-3 py-2 rounded-md text-base font-medium transition-colors duration-150',
+                      isActive
+                        ? 'text-primary bg-accent/10 border-l-4 border-accent'
+                        : 'text-neutral-600 hover:text-primary hover:bg-neutral-50'
+                    )}
+                  >
+                    {item.title}
+                  </Disclosure.Button>
+                );
+              })}
+            </div>
+          </Disclosure.Panel>
         </>
       )}
     </Disclosure>
