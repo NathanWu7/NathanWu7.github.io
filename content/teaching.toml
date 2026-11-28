@@ -6,7 +6,7 @@ description = "Industry research experience and internships."
 title = "VLA Research Intern"
 subtitle = "NVIDIA China Robotics Team"
 date = "2025.08 - 2026.08"
-content = "Explored tactile sensing and Vision-Language-Action (VLA) models for robot manipulation using NVIDIA products. Built tactile manipulation simulation environments with IsaacLab, established benchmark tasks and datasets, and designed/validated multiple VTLA models. Work accepted at ICML."
+content = "Researched tactile sensing and vision-language-action (VLA) models for robot manipulation and co-authored the technical report [Tacinf](https://arxiv.org/abs/2611.29240)."
 tags = ["VLA", "Tactile Sensing", "IsaacLab", "Robot Manipulation"]
 
 [[items]]

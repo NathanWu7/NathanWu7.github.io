@@ -1,3 +1,27 @@
+@techreport{wu2026tacinf,
+  selected = {true},
+  title = {Tacinf: A Unified Tactile Infrastructure for Robot Manipulation},
+  author = {Qiwei Wu and Xiangyu Chen and Xin Xiang and Rui Zhang and Yihang Kang and Weiran Chen and Zikang Xie and Yangfan Li and Tao Wang and Xiangzheng Wang and Tianyi Bi and Zhiyan Zhang and Xianpeng Wang and Mingqian Zhou and Yan Yu and Chuanyu Li and Wenjie Zhang and Tao Li and Weihua Zhang and Renjing Xu and Junjie Lai},
+  year = {2026},
+  month = nov,
+  institution = {NVIDIA},
+  type = {Technical Report},
+  url = {https://arxiv.org/abs/2611.29240},
+  website = {http://tacinf.github.io/},
+  abstract = {Force-aware manipulation requires robots to infer appropriate interaction forces from task context and tactile feedback. We present Tacinf, a low-cost, modular infrastructure that enables policies to predict robot actions and fingertip forces from task language, vision, and touch. Task instructions can optionally specify the desired force level. Tacinf integrates simulation data synthesis and tactile benchmarking (Tabero), vision-tactile-language-action (VTLA) policy learning, handheld data collection using the same gripper as robot deployment (Tacumi), and task-aligned sim-to-real evaluation (Taco). Together, these components form an integrated workflow connecting data collection from multiple sources, foundation-model training, and hardware deployment. We validate each component, including the simulation data, benchmark, controller, and Tacumi, and are releasing the full stack as open source. A foundation model fine-tuned solely on tactile simulation data transfers zero-shot to different real-robot tasks. Across eight policy variants, mean task success rates are strongly correlated between simulation and the real robot (Pearson r=0.998, mean maximum rank violation MMRV=0.010). For the four policies with reported force measurements, mean grip force is higher under firm instructions than under gentle instructions on all three tasks in both domains. When both object positions and instances are randomized, a mixture of teleoperation, simulation, and Tacumi data raises mean real-robot task success from 20\% with teleoperation alone to 60\%.}
+}
+
+@misc{wu2026vtlarl,
+  selected = {false},
+  title = {VTLA-RL: Learning Visuotactile Policies for Load-Adaptive Grasping},
+  author = {Qiwei Wu and Qixuan Li and Xin Xiang and Xiangyu Chen and Xiang Xiao and Daochen Shi and Ruihua Zhang and Renjing Xu},
+  year = {2026},
+  month = nov,
+  howpublished = {arXiv preprint arXiv:2611.28752},
+  url = {https://arxiv.org/html/2611.28752},
+  abstract = {Vision-language-action foundation models learn general manipulation priors, but object mass and local slip are difficult to infer from vision alone. Changing loads require contact-driven grasp adjustments that demonstrations collected under fixed conditions may not adequately cover. We present VTLA-RL to study visuotactile grasping policies and their reinforcement learning (RL) post-training under varying loads. Our main approach shares a visual encoder between tactile-image histories and RGB inputs to jointly generate and execute motion and bilateral force targets in a unified action space. Mixed real and simulated demonstrations first establish motion and contact priors. Two-stage multi-task RL then uses only simulated interaction to optimize the policy through task-success returns without continued real-demonstration supervision, and the trained policy deploys directly to real robots. We compare tactile representations and RL post-training routes in simulation and separately evaluate load variation and placement perturbations on hardware. The full method achieves higher grasping success than the supervised initialization, while RL post-training gains differ across approaches, providing empirical evidence for choosing representations and training approaches for this task.}
+}
+
 @article{li2026agenticrsr,
   selected={false},
   title = {Agentic RSR: Real-to-Sim-to-Real through Scene Reconstruction and Execution-Grounded Robot Policies},
@@ -56,7 +80,7 @@
 }
 
 @inproceedings{xu2026iterative,
-  selected={true},
+  selected={false},
   title = {Iterative Closed-Loop Motion Synthesis for Scaling the Capabilities of Humanoid Control},
   author = {Weisheng Xu* and Qiwei Wu* and Jiaxi Zhang and Jing Tan* and Yangfan Li and Yuetong Fang and Jiaqi Xiong and Kai Wu and Rong Ou and Renjing Xu},
   year = {2026},

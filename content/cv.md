@@ -16,17 +16,16 @@
 
 **Sichuan University** | 985 | B.Eng.
 *2018.09 - 2022.06 | Chengdu, China*
-- College of Electrical Engineering (Elite Engineer Program)
-- Overall Ranking: 2/117
+- College of Electrical Engineering
 
 ## Work Experience
 
 **NVIDIA** | China Robotics Team
 *2025.08 - 2026.08*
 - VLA Research Intern
-- Explored tactile sensing and VLA for robot manipulation with NVIDIA products
+- Researched tactile sensing and VLA models for robot manipulation
 - Built tactile manipulation simulation environments with IsaacLab
-- Work accepted at ICML
+- Co-authored the technical report [Tacinf](https://arxiv.org/abs/2611.29240)
 
 **Sony R&D Center China**
 *2024.05 - 2024.08*
